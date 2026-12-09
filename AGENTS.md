@@ -2,11 +2,11 @@
 
 ## 1. 项目定位与核心技术栈约束
 - **项目名称**：明镜 (MingJing) — 基于 OOXML 结构指纹与多模态特征融合的 AIGC 演示文稿溯源检测系统
-- **运行环境约束**：普通轻薄本 CPU 轻量化推理，单文档推理总耗时必须 **< 3.0 秒**，禁止引入重型大模型本地推理依赖。
+- **运行环境约束**：消费级端侧部署（至高适配 NVIDIA RTX 4060 8GB 消费级显卡，支持无独显环境自动无缝降级为 CPU 推理），单文档推理总耗时必须 **< 3.0 秒**，禁止引入重型大模型本地推理依赖。业务代码统一使用 `src.config.DEVICE` 选择推理设备。
 - **核心技术栈**：
   - Python >= 3.10
   - OOXML 解析：`zipfile` (标准库) + `lxml`（禁止使用高级封装库掩盖底层 XML 节点细节）
-  - 文本特征：`BAAI/bge-small-zh-v1.5` (`sentence-transformers` / `onnxruntime` CPU 推理)
+  - 文本特征：`BAAI/bge-small-zh-v1.5`（CUDA / CPU 自动选择）
   - 视觉特征：LibreOffice Headless 渲染 + 轻量化 `CLIP` 视觉编码器
   - 分类与归因：`XGBoost` / `LightGBM` + `SHAP`
   - Web 服务：`FastAPI` + `Uvicorn` + 前端可视化大屏

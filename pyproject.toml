@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff", "httpx"]
+models = ["torch>=2.6", "transformers>=4.50,<5", "Pillow"]
 
 [tool.setuptools.packages.find]
 include = ["src", "src.*"]
